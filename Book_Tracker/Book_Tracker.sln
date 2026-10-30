@@ -2,6 +2,10 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Book_Tracker.Server", "Book_Tracker.Server\Book_Tracker.Server.csproj", "{84C63101-EB5D-4E73-A16C-D192ADA73112}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Book_Tracker.Core", "Book_Tracker.Core\Book_Tracker.Core.csproj", "{FD515FEB-DEE6-4378-BBA4-A9FBFE7D1F1C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Book_Tracker.Data", "Book_Tracker.Data\Book_Tracker.Data.csproj", "{68590382-3CD0-4413-914B-8A960342F49E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +16,13 @@ Global
 		{84C63101-EB5D-4E73-A16C-D192ADA73112}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{84C63101-EB5D-4E73-A16C-D192ADA73112}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{84C63101-EB5D-4E73-A16C-D192ADA73112}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD515FEB-DEE6-4378-BBA4-A9FBFE7D1F1C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD515FEB-DEE6-4378-BBA4-A9FBFE7D1F1C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD515FEB-DEE6-4378-BBA4-A9FBFE7D1F1C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD515FEB-DEE6-4378-BBA4-A9FBFE7D1F1C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{68590382-3CD0-4413-914B-8A960342F49E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68590382-3CD0-4413-914B-8A960342F49E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68590382-3CD0-4413-914B-8A960342F49E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68590382-3CD0-4413-914B-8A960342F49E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
