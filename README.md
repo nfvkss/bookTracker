@@ -88,4 +88,3 @@
 
 <img width="605" height="362" alt="image" src="https://github.com/user-attachments/assets/cfaa3cfe-3e65-4a41-9808-b293c05d8f78" />
 
-<img width="592" height="365" alt="image" src="https://github.com/user-attachments/assets/25a56318-8afe-4d75-8deb-26e653dfd9af" />
