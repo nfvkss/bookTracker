@@ -1,4 +1,4 @@
-﻿namespace Book_Tracker.Core.Models;
+﻿namespace Book_Tracker.Data.Models;
 
 public abstract class IdBase
 {

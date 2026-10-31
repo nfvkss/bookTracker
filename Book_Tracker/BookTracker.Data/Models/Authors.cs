@@ -1,5 +1,4 @@
-﻿using Book_Tracker.Core.Models;
-namespace Book_Tracker.Data.Models;
+﻿namespace Book_Tracker.Data.Models;
 public class Author : IdBase
 {
     public string Name { get; set; } = string.Empty;

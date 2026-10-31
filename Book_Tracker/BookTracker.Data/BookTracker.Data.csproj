@@ -4,10 +4,11 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+        <RootNamespace>Book_Tracker.Data</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Book_Tracker.Core\Book_Tracker.Core.csproj" />
+      <ProjectReference Include="..\BookTracker.Core\BookTracker.Core.csproj" />
     </ItemGroup>
 
     <ItemGroup>

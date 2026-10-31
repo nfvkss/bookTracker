@@ -1,10 +1,10 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Book_Tracker.Server", "Book_Tracker.Server\Book_Tracker.Server.csproj", "{84C63101-EB5D-4E73-A16C-D192ADA73112}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookTracker.Server", "BookTracker.Server\BookTracker.Server.csproj", "{84C63101-EB5D-4E73-A16C-D192ADA73112}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Book_Tracker.Core", "Book_Tracker.Core\Book_Tracker.Core.csproj", "{FD515FEB-DEE6-4378-BBA4-A9FBFE7D1F1C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookTracker.Core", "BookTracker.Core\BookTracker.Core.csproj", "{FD515FEB-DEE6-4378-BBA4-A9FBFE7D1F1C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Book_Tracker.Data", "Book_Tracker.Data\Book_Tracker.Data.csproj", "{68590382-3CD0-4413-914B-8A960342F49E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookTracker.Data", "BookTracker.Data\BookTracker.Data.csproj", "{68590382-3CD0-4413-914B-8A960342F49E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

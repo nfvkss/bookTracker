@@ -4,6 +4,7 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
+        <RootNamespace>Book_Tracker.Server</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
@@ -20,8 +21,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Book_Tracker.Core\Book_Tracker.Core.csproj" />
-      <ProjectReference Include="..\Book_Tracker.Data\Book_Tracker.Data.csproj" />
+      <ProjectReference Include="..\BookTracker.Core\BookTracker.Core.csproj" />
+      <ProjectReference Include="..\BookTracker.Data\BookTracker.Data.csproj" />
     </ItemGroup>
 
 </Project>
