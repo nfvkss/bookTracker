@@ -9,11 +9,11 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace Book_Tracker.Server.Migrations
+namespace Book_Tracker.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261030163533_UpdateStructureMigration")]
-    partial class UpdateStructureMigration
+    [Migration("20261031113614_ChangeBook_Author")]
+    partial class ChangeBook_Author
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,13 +25,11 @@ namespace Book_Tracker.Server.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Book_Tracker.Server.Models.Author", b =>
+            modelBuilder.Entity("Book_Tracker.Data.Models.Author", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Bio")
                         .HasColumnType("text");
@@ -58,13 +56,11 @@ namespace Book_Tracker.Server.Migrations
                     b.ToTable("author", (string)null);
                 });
 
-            modelBuilder.Entity("Book_Tracker.Server.Models.Book", b =>
+            modelBuilder.Entity("Book_Tracker.Data.Models.Book", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Description")
                         .HasColumnType("text");
@@ -84,13 +80,13 @@ namespace Book_Tracker.Server.Migrations
                     b.ToTable("book", (string)null);
                 });
 
-            modelBuilder.Entity("Book_Tracker.Server.Models.BookAuthor", b =>
+            modelBuilder.Entity("Book_Tracker.Data.Models.BookAuthor", b =>
                 {
-                    b.Property<int>("IdBook")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("IdBook")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("IdAuthor")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("IdAuthor")
+                        .HasColumnType("uuid");
 
                     b.HasKey("IdBook", "IdAuthor");
 
@@ -99,13 +95,11 @@ namespace Book_Tracker.Server.Migrations
                     b.ToTable("book_author", (string)null);
                 });
 
-            modelBuilder.Entity("Book_Tracker.Server.Models.User", b =>
+            modelBuilder.Entity("Book_Tracker.Data.Models.User", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateOnly>("CreatedAt")
                         .HasColumnType("date");
@@ -118,27 +112,27 @@ namespace Book_Tracker.Server.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("Role")
+                        .HasColumnType("integer");
+
                     b.Property<string>("UserName")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<int>("role")
-                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
                     b.ToTable("user", (string)null);
                 });
 
-            modelBuilder.Entity("Book_Tracker.Server.Models.BookAuthor", b =>
+            modelBuilder.Entity("Book_Tracker.Data.Models.BookAuthor", b =>
                 {
-                    b.HasOne("Book_Tracker.Server.Models.Author", "Author")
+                    b.HasOne("Book_Tracker.Data.Models.Author", "Author")
                         .WithMany("BookAuthors")
                         .HasForeignKey("IdAuthor")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Book_Tracker.Server.Models.Book", "Book")
+                    b.HasOne("Book_Tracker.Data.Models.Book", "Book")
                         .WithMany("BookAuthors")
                         .HasForeignKey("IdBook")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -149,12 +143,12 @@ namespace Book_Tracker.Server.Migrations
                     b.Navigation("Book");
                 });
 
-            modelBuilder.Entity("Book_Tracker.Server.Models.Author", b =>
+            modelBuilder.Entity("Book_Tracker.Data.Models.Author", b =>
                 {
                     b.Navigation("BookAuthors");
                 });
 
-            modelBuilder.Entity("Book_Tracker.Server.Models.Book", b =>
+            modelBuilder.Entity("Book_Tracker.Data.Models.Book", b =>
                 {
                     b.Navigation("BookAuthors");
                 });

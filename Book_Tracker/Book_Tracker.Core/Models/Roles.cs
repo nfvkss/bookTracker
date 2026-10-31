@@ -1,6 +1,6 @@
 ﻿namespace Book_Tracker.Core.Models;
 
-public enum roles
+public enum Roles
 {
     USER,
     ADMIN,

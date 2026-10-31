@@ -24,11 +24,9 @@ namespace Book_Tracker.Data.Migrations
 
             modelBuilder.Entity("Book_Tracker.Data.Models.Author", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Bio")
                         .HasColumnType("text");
@@ -57,11 +55,9 @@ namespace Book_Tracker.Data.Migrations
 
             modelBuilder.Entity("Book_Tracker.Data.Models.Book", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Description")
                         .HasColumnType("text");
@@ -83,11 +79,11 @@ namespace Book_Tracker.Data.Migrations
 
             modelBuilder.Entity("Book_Tracker.Data.Models.BookAuthor", b =>
                 {
-                    b.Property<int>("IdBook")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("IdBook")
+                        .HasColumnType("uuid");
 
-                    b.Property<int>("IdAuthor")
-                        .HasColumnType("integer");
+                    b.Property<Guid>("IdAuthor")
+                        .HasColumnType("uuid");
 
                     b.HasKey("IdBook", "IdAuthor");
 
@@ -98,11 +94,9 @@ namespace Book_Tracker.Data.Migrations
 
             modelBuilder.Entity("Book_Tracker.Data.Models.User", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                        .HasColumnType("uuid");
 
                     b.Property<DateOnly>("CreatedAt")
                         .HasColumnType("date");
@@ -115,12 +109,12 @@ namespace Book_Tracker.Data.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("Role")
+                        .HasColumnType("integer");
+
                     b.Property<string>("UserName")
                         .IsRequired()
                         .HasColumnType("text");
-
-                    b.Property<int>("role")
-                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 

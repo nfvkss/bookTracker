@@ -21,9 +21,9 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Book>().ToTable("book").HasKey(b => b.Id);
         modelBuilder.Entity<Author>().ToTable("author").HasKey(a => a.Id);
         
-        modelBuilder.Entity<BookAuthor>().ToTable("book_author").HasKey(ba => new{ba.IdBook, ba.IdAuthor});
+        modelBuilder.Entity<BookAuthor>().ToTable("book_author").HasKey(ba=> new {ba.IdBook, ba.IdAuthor});
         modelBuilder.Entity<BookAuthor>().ToTable("book_author").HasOne(ba=>ba.Book).WithMany(b=>b.BookAuthors)
-            .HasForeignKey(ba => ba.IdBook);
+            .HasForeignKey(ba=>ba.IdBook);
         modelBuilder.Entity<BookAuthor>().ToTable("book_author").HasOne(ba=>ba.Author).WithMany(a=>a.BookAuthors)
             .HasForeignKey(ba=>ba.IdAuthor);
     }

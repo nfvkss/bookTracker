@@ -1,23 +1,21 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace Book_Tracker.Server.Migrations
+namespace Book_Tracker.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialMigration : Migration
+    public partial class ChangeBook_Author : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Authors",
+                name: "author",
                 columns: table => new
                 {
-                    IdAuthor = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     Name = table.Column<string>(type: "text", nullable: false),
                     Surname = table.Column<string>(type: "text", nullable: false),
                     PatronymicName = table.Column<string>(type: "text", nullable: true),
@@ -27,15 +25,14 @@ namespace Book_Tracker.Server.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Authors", x => x.IdAuthor);
+                    table.PrimaryKey("PK_author", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Books",
+                name: "book",
                 columns: table => new
                 {
-                    IdBook = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     Title = table.Column<string>(type: "text", nullable: false),
                     Description = table.Column<string>(type: "text", nullable: true),
                     PageCount = table.Column<int>(type: "integer", nullable: false),
@@ -43,53 +40,52 @@ namespace Book_Tracker.Server.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Books", x => x.IdBook);
+                    table.PrimaryKey("PK_book", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Users",
+                name: "user",
                 columns: table => new
                 {
-                    IdUser = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
                     UserName = table.Column<string>(type: "text", nullable: false),
                     Email = table.Column<string>(type: "text", nullable: false),
                     PhoneNumber = table.Column<string>(type: "text", nullable: false),
-                    created_at = table.Column<DateOnly>(type: "date", nullable: false),
-                    role = table.Column<int>(type: "integer", nullable: false)
+                    CreatedAt = table.Column<DateOnly>(type: "date", nullable: false),
+                    Role = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Users", x => x.IdUser);
+                    table.PrimaryKey("PK_user", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "BookAuthors",
+                name: "book_author",
                 columns: table => new
                 {
-                    IdBook = table.Column<int>(type: "integer", nullable: false),
-                    IdAuthor = table.Column<int>(type: "integer", nullable: false)
+                    IdBook = table.Column<Guid>(type: "uuid", nullable: false),
+                    IdAuthor = table.Column<Guid>(type: "uuid", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_BookAuthors", x => new { x.IdBook, x.IdAuthor });
+                    table.PrimaryKey("PK_book_author", x => new { x.IdBook, x.IdAuthor });
                     table.ForeignKey(
-                        name: "FK_BookAuthors_Authors_IdAuthor",
+                        name: "FK_book_author_author_IdAuthor",
                         column: x => x.IdAuthor,
-                        principalTable: "Authors",
-                        principalColumn: "IdAuthor",
+                        principalTable: "author",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_BookAuthors_Books_IdBook",
+                        name: "FK_book_author_book_IdBook",
                         column: x => x.IdBook,
-                        principalTable: "Books",
-                        principalColumn: "IdBook",
+                        principalTable: "book",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_BookAuthors_IdAuthor",
-                table: "BookAuthors",
+                name: "IX_book_author_IdAuthor",
+                table: "book_author",
                 column: "IdAuthor");
         }
 
@@ -97,16 +93,16 @@ namespace Book_Tracker.Server.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "BookAuthors");
+                name: "book_author");
 
             migrationBuilder.DropTable(
-                name: "Users");
+                name: "user");
 
             migrationBuilder.DropTable(
-                name: "Authors");
+                name: "author");
 
             migrationBuilder.DropTable(
-                name: "Books");
+                name: "book");
         }
     }
 }
