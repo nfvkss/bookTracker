@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Book_Tracker.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261031113614_ChangeBook_Author")]
+    [Migration("20261031120525_ChangeBook_Author")]
     partial class ChangeBook_Author
     {
         /// <inheritdoc />
@@ -82,15 +82,21 @@ namespace Book_Tracker.Data.Migrations
 
             modelBuilder.Entity("Book_Tracker.Data.Models.BookAuthor", b =>
                 {
-                    b.Property<Guid>("IdBook")
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("IdAuthor")
+                    b.Property<Guid>("AuthorId")
                         .HasColumnType("uuid");
 
-                    b.HasKey("IdBook", "IdAuthor");
+                    b.Property<Guid>("BookId")
+                        .HasColumnType("uuid");
 
-                    b.HasIndex("IdAuthor");
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("BookId");
 
                     b.ToTable("book_author", (string)null);
                 });
@@ -128,13 +134,13 @@ namespace Book_Tracker.Data.Migrations
                 {
                     b.HasOne("Book_Tracker.Data.Models.Author", "Author")
                         .WithMany("BookAuthors")
-                        .HasForeignKey("IdAuthor")
+                        .HasForeignKey("AuthorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Book_Tracker.Data.Models.Book", "Book")
                         .WithMany("BookAuthors")
-                        .HasForeignKey("IdBook")
+                        .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

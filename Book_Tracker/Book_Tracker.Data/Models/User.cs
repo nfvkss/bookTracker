@@ -7,5 +7,5 @@ public class User: IdBase
     public string Email { get; set; } = string.Empty;
     public string PhoneNumber { get; set; } = string.Empty;
     public DateOnly CreatedAt { get; set; } = DateOnly.FromDateTime(DateTime.Now);
-    public Roles Role { get; set; } = Roles.USER;
+    public Roles Role { get; set; } = Roles.User;
 }

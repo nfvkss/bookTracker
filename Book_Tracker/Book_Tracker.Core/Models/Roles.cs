@@ -2,7 +2,7 @@
 
 public enum Roles
 {
-    USER,
-    ADMIN,
-    MANAGER
+    User,
+    Admin,
+    Manager
 }

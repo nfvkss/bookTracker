@@ -63,30 +63,36 @@ namespace Book_Tracker.Data.Migrations
                 name: "book_author",
                 columns: table => new
                 {
-                    IdBook = table.Column<Guid>(type: "uuid", nullable: false),
-                    IdAuthor = table.Column<Guid>(type: "uuid", nullable: false)
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    BookId = table.Column<Guid>(type: "uuid", nullable: false),
+                    AuthorId = table.Column<Guid>(type: "uuid", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_book_author", x => new { x.IdBook, x.IdAuthor });
+                    table.PrimaryKey("PK_book_author", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_book_author_author_IdAuthor",
-                        column: x => x.IdAuthor,
+                        name: "FK_book_author_author_AuthorId",
+                        column: x => x.AuthorId,
                         principalTable: "author",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_book_author_book_IdBook",
-                        column: x => x.IdBook,
+                        name: "FK_book_author_book_BookId",
+                        column: x => x.BookId,
                         principalTable: "book",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_book_author_IdAuthor",
+                name: "IX_book_author_AuthorId",
                 table: "book_author",
-                column: "IdAuthor");
+                column: "AuthorId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_book_author_BookId",
+                table: "book_author",
+                column: "BookId");
         }
 
         /// <inheritdoc />
