@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Book_Tracker.Core.Models;
+using Book_Tracker.Common.Enums;
 
 namespace Book_Tracker.Server.Controllers.User.Models;
 

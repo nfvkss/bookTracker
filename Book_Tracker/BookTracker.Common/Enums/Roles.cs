@@ -1,4 +1,4 @@
-﻿namespace Book_Tracker.Core.Models;
+﻿namespace Book_Tracker.Common.Enums;
 
 public enum Roles
 {
