@@ -1,6 +1,11 @@
 @Book_Tracker.Server_HostAddress = http://localhost:5109
 
-GET {{Book_Tracker.Server_HostAddress}}/weatherforecast/
+GET {{Book_Tracker.Server_HostAddress}}/Book
+Accept: application/json
+
+###
+
+GET {{Book_Tracker.Server_HostAddress}}/Book/filter?Title=war&IsApproved=true
 Accept: application/json
 
 ###

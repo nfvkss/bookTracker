@@ -8,6 +8,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="AutoMapper" Version="14.0.0" />
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14"/>
         <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14">
           <PrivateAssets>all</PrivateAssets>
@@ -21,6 +22,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\BookTracker.BL\BookTracker.BL.csproj" />
       <ProjectReference Include="..\BookTracker.Common\BookTracker.Common.csproj" />
       <ProjectReference Include="..\BookTracker.Data\BookTracker.Data.csproj" />
     </ItemGroup>
