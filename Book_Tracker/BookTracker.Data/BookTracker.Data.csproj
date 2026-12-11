@@ -8,7 +8,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\BookTracker.Core\BookTracker.Core.csproj" />
+      <ProjectReference Include="..\BookTracker.Common\BookTracker.Common.csproj" />
     </ItemGroup>
 
     <ItemGroup>

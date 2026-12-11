@@ -21,7 +21,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\BookTracker.Core\BookTracker.Core.csproj" />
+      <ProjectReference Include="..\BookTracker.Common\BookTracker.Common.csproj" />
       <ProjectReference Include="..\BookTracker.Data\BookTracker.Data.csproj" />
     </ItemGroup>
 
