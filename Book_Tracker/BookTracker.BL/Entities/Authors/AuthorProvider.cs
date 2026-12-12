@@ -1,23 +1,26 @@
 ﻿using AutoMapper;
 using Book_Tracker.BL.Entities.Authors.Entities;
 using Book_Tracker.Data.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Book_Tracker.BL.Entities.Authors;
 
 public class AuthorProvider : IAuthorProvider
 {
-    private readonly AppDbContext _context;
+    private readonly IDbContextFactory<AppDbContext> _dbContextFactory;
     private readonly IMapper _mapper;
 
-    public AuthorProvider(AppDbContext context, IMapper mapper)
+    public AuthorProvider(IDbContextFactory<AppDbContext> dbContextFactory, IMapper mapper)
     {
-        _context = context;
+        _dbContextFactory = dbContextFactory;
         _mapper = mapper;
     }
 
     public IEnumerable<AuthorModel> GetAuthors(AuthorModelFilter? filter = null)
     {
-        var query = _context.Authors.AsQueryable();
+        using var db = _dbContextFactory.CreateDbContext();
+
+        var query = db.Authors.AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(filter?.Name))
         {
@@ -41,7 +44,9 @@ public class AuthorProvider : IAuthorProvider
 
     public AuthorModel GetAuthorInfo(Guid id)
     {
-        var author = _context.Authors.FirstOrDefault(a => a.Id == id);
+        using var db = _dbContextFactory.CreateDbContext();
+
+        var author = db.Authors.FirstOrDefault(a => a.Id == id);
 
         if (author is null)
         {

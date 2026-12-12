@@ -1,11 +1,11 @@
 @Book_Tracker.Server_HostAddress = http://localhost:5109
 
-GET {{Book_Tracker.Server_HostAddress}}/Book
+GET {{Book_Tracker.Server_HostAddress}}/Book/GetAllBooks
 Accept: application/json
 
 ###
 
-GET {{Book_Tracker.Server_HostAddress}}/Book/filter?Title=war&IsApproved=true
+GET {{Book_Tracker.Server_HostAddress}}/Book/GetFilteredBooks?Title=war&IsApproved=true
 Accept: application/json
 
 ###

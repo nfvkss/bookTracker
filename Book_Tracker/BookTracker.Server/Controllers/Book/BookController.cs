@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Book_Tracker.Server.Controllers.Book;
 
 [ApiController]
-[Route("[controller]")] 
+[Route("[controller]")]
 public class BookController : ControllerBase
 {
     private readonly IBookProvider _bookProvider;
@@ -27,21 +27,21 @@ public class BookController : ControllerBase
         _logger = logger;
     }
 
-    [HttpGet]
+    [HttpGet("GetAllBooks")]
     public IActionResult GetAllBooks()
     {
         var books = _bookProvider.GetBooks();
         return Ok(new BooksListResponse { Books = books.ToList() });
     }
 
-    [HttpGet("filter")] // писать назв метода
+    [HttpGet("GetFilteredBooks")]
     public IActionResult GetFilteredBooks([FromQuery] BooksFilter filter)
     {
         var books = _bookProvider.GetBooks(_mapper.Map<BookModelFilter>(filter));
         return Ok(new BooksListResponse { Books = books.ToList() });
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("GetBookInfo/{id:guid}")]
     public IActionResult GetBookInfo([FromRoute] Guid id)
     {
         try
@@ -55,7 +55,7 @@ public class BookController : ControllerBase
         }
     }
 
-    [HttpPost]
+    [HttpPost("CreateBook")]
     public IActionResult CreateBook([FromBody] CreateBookRequest request)
     {
         try
@@ -70,7 +70,7 @@ public class BookController : ControllerBase
         }
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("UpdateBook/{id:guid}")]
     public IActionResult UpdateBook([FromRoute] Guid id, [FromBody] UpdateBookRequest request)
     {
         try
@@ -85,7 +85,7 @@ public class BookController : ControllerBase
         }
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("DeleteBook/{id:guid}")]
     public IActionResult DeleteBook([FromRoute] Guid id)
     {
         try

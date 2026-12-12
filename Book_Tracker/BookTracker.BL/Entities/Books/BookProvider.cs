@@ -7,18 +7,20 @@ namespace Book_Tracker.BL.Entities.Books;
 
 public class BookProvider : IBookProvider
 {
-    private readonly AppDbContext _context;
+    private readonly IDbContextFactory<AppDbContext> _dbContextFactory;
     private readonly IMapper _mapper;
 
-    public BookProvider(AppDbContext context, IMapper mapper)
+    public BookProvider(IDbContextFactory<AppDbContext> dbContextFactory, IMapper mapper)
     {
-        _context = context;
+        _dbContextFactory = dbContextFactory;
         _mapper = mapper;
     }
 
     public IEnumerable<BookModel> GetBooks(BookModelFilter? filter = null)
     {
-        var query = _context.Books
+        using var db = _dbContextFactory.CreateDbContext();
+
+        var query = db.Books
             .AsNoTracking()
             .Include(b => b.BookAuthors)
             .ThenInclude(ba => ba.Author)
@@ -50,7 +52,9 @@ public class BookProvider : IBookProvider
 
     public BookModel GetBookInfo(Guid id)
     {
-        var book = _context.Books
+        using var db = _dbContextFactory.CreateDbContext();
+
+        var book = db.Books
             .AsNoTracking()
             .Include(b => b.BookAuthors)
             .ThenInclude(ba => ba.Author)

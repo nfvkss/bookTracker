@@ -1,23 +1,26 @@
 ﻿using AutoMapper;
 using Book_Tracker.BL.Entities.Users.Entities;
 using Book_Tracker.Data.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Book_Tracker.BL.Entities.Users;
 
 public class UserProvider : IUserProvider
 {
-    private readonly AppDbContext _context;
+    private readonly IDbContextFactory<AppDbContext> _dbContextFactory;
     private readonly IMapper _mapper;
 
-    public UserProvider(AppDbContext context, IMapper mapper)
+    public UserProvider(IDbContextFactory<AppDbContext> dbContextFactory, IMapper mapper)
     {
-        _context = context;
+        _dbContextFactory = dbContextFactory;
         _mapper = mapper;
     }
 
     public IEnumerable<UserModel> GetUsers(UserModelFilter? filter = null)
     {
-        var query = _context.Users.AsQueryable();
+        using var db = _dbContextFactory.CreateDbContext();
+
+        var query = db.Users.AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(filter?.UserName))
         {
@@ -44,7 +47,9 @@ public class UserProvider : IUserProvider
 
     public UserModel GetUserInfo(Guid id)
     {
-        var user = _context.Users.FirstOrDefault(u => u.Id == id);
+        using var db = _dbContextFactory.CreateDbContext();
+
+        var user = db.Users.FirstOrDefault(u => u.Id == id);
 
         if (user is null)
         {

@@ -1,36 +1,41 @@
 ﻿using AutoMapper;
 using Book_Tracker.BL.Entities.Authors.Entities;
 using Book_Tracker.Data.Data;
+using Microsoft.EntityFrameworkCore;
 using Book_Tracker.Data.Models;
 
 namespace Book_Tracker.BL.Entities.Authors;
 
 public class AuthorManager : IAuthorManager
 {
-    private readonly AppDbContext _context;
+    private readonly IDbContextFactory<AppDbContext> _dbContextFactory;
     private readonly IMapper _mapper;
 
-    public AuthorManager(AppDbContext context, IMapper mapper)
+    public AuthorManager(IDbContextFactory<AppDbContext> dbContextFactory, IMapper mapper)
     {
-        _context = context;
+        _dbContextFactory = dbContextFactory;
         _mapper = mapper;
     }
 
     public AuthorModel CreateAuthor(CreateAuthorModel model)
     {
+        using var db = _dbContextFactory.CreateDbContext();
+
         ValidateDates(model.DataOfBirth, model.DataOfDeath);
 
         var entity = _mapper.Map<Author>(model);
 
-        _context.Authors.Add(entity);
-        _context.SaveChanges();
+        db.Authors.Add(entity);
+        db.SaveChanges();
 
         return _mapper.Map<AuthorModel>(entity);
     }
 
     public AuthorModel UpdateAuthor(Guid id, UpdateAuthorModel model)
     {
-        var entity = _context.Authors.FirstOrDefault(a => a.Id == id);
+        using var db = _dbContextFactory.CreateDbContext();
+
+        var entity = db.Authors.FirstOrDefault(a => a.Id == id);
 
         if (entity is null)
         {
@@ -46,22 +51,24 @@ public class AuthorManager : IAuthorManager
         entity.DataOfDeath = model.DataOfDeath;
         entity.Bio = model.Bio;
 
-        _context.SaveChanges();
+        db.SaveChanges();
 
         return _mapper.Map<AuthorModel>(entity);
     }
 
     public void DeleteAuthor(Guid id)
     {
-        var entity = _context.Authors.FirstOrDefault(a => a.Id == id);
+        using var db = _dbContextFactory.CreateDbContext();
+
+        var entity = db.Authors.FirstOrDefault(a => a.Id == id);
 
         if (entity is null)
         {
             throw new ArgumentException("Author not found");
         }
 
-        _context.Authors.Remove(entity);
-        _context.SaveChanges();
+        db.Authors.Remove(entity);
+        db.SaveChanges();
     }
 
     private static void ValidateDates(DateOnly? birth, DateOnly? death)

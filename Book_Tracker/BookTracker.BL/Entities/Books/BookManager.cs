@@ -8,32 +8,36 @@ namespace Book_Tracker.BL.Entities.Books;
 
 public class BookManager : IBookManager
 {
-    private readonly AppDbContext _context;
+    private readonly IDbContextFactory<AppDbContext> _dbContextFactory;
     private readonly IMapper _mapper;
 
-    public BookManager(AppDbContext context, IMapper mapper)
+    public BookManager(IDbContextFactory<AppDbContext> dbContextFactory, IMapper mapper)
     {
-        _context = context;
+        _dbContextFactory = dbContextFactory;
         _mapper = mapper;
     }
 
     public BookModel CreateBook(CreateBookModel model)
     {
-        var authors = GetAuthorsOrThrow(model.AuthorIds);
+        using var db = _dbContextFactory.CreateDbContext();
+
+        var authors = GetAuthorsOrThrow(db, model.AuthorIds);
 
         var entity = _mapper.Map<Book>(model);
         entity.IsApproved = false; // новая книга попадает на модерацию
         entity.BookAuthors = authors.Select(a => new BookAuthor { Author = a }).ToList();
 
-        _context.Books.Add(entity);
-        _context.SaveChanges();
+        db.Books.Add(entity);
+        db.SaveChanges();
 
         return _mapper.Map<BookModel>(entity);
     }
 
     public BookModel UpdateBook(Guid id, UpdateBookModel model)
     {
-        var entity = _context.Books
+        using var db = _dbContextFactory.CreateDbContext();
+
+        var entity = db.Books
             .Include(b => b.BookAuthors)
             .ThenInclude(ba => ba.Author)
             .FirstOrDefault(b => b.Id == id);
@@ -43,39 +47,41 @@ public class BookManager : IBookManager
             throw new ArgumentException("Book not found");
         }
 
-        var authors = GetAuthorsOrThrow(model.AuthorIds);
+        var authors = GetAuthorsOrThrow(db, model.AuthorIds);
 
         entity.Title = model.Title;
         entity.Description = model.Description;
         entity.PageCount = model.PageCount;
         entity.IsApproved = model.IsApproved;
 
-        _context.BookAuthors.RemoveRange(entity.BookAuthors);
+        db.BookAuthors.RemoveRange(entity.BookAuthors);
         entity.BookAuthors = authors.Select(a => new BookAuthor { Author = a }).ToList();
 
-        _context.SaveChanges();
+        db.SaveChanges();
 
         return _mapper.Map<BookModel>(entity);
     }
 
     public void DeleteBook(Guid id)
     {
-        var entity = _context.Books.FirstOrDefault(b => b.Id == id);
+        using var db = _dbContextFactory.CreateDbContext();
+
+        var entity = db.Books.FirstOrDefault(b => b.Id == id);
 
         if (entity is null)
         {
             throw new ArgumentException("Book not found");
         }
 
-        _context.Books.Remove(entity);
-        _context.SaveChanges();
+        db.Books.Remove(entity);
+        db.SaveChanges();
     }
 
-    private List<Author> GetAuthorsOrThrow(IEnumerable<Guid> authorIds)
+    private List<Author> GetAuthorsOrThrow(AppDbContext db, IEnumerable<Guid> authorIds)
     {
         var ids = authorIds.Distinct().ToList();
 
-        var authors = _context.Authors.Where(a => ids.Contains(a.Id)).ToList();
+        var authors = db.Authors.Where(a => ids.Contains(a.Id)).ToList();
 
         if (authors.Count != ids.Count)
         {

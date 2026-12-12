@@ -27,21 +27,21 @@ public class AuthorController : ControllerBase
         _logger = logger;
     }
 
-    [HttpGet]
+    [HttpGet("GetAllAuthors")]
     public IActionResult GetAllAuthors()
     {
         var authors = _authorProvider.GetAuthors();
         return Ok(new AuthorsListResponse { Authors = authors.ToList() });
     }
 
-    [HttpGet("filter")]
+    [HttpGet("GetFilteredAuthors")]
     public IActionResult GetFilteredAuthors([FromQuery] AuthorsFilter filter)
     {
         var authors = _authorProvider.GetAuthors(_mapper.Map<AuthorModelFilter>(filter));
         return Ok(new AuthorsListResponse { Authors = authors.ToList() });
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("GetAuthorInfo/{id:guid}")]
     public IActionResult GetAuthorInfo([FromRoute] Guid id)
     {
         try
@@ -55,7 +55,7 @@ public class AuthorController : ControllerBase
         }
     }
 
-    [HttpPost]
+    [HttpPost("CreateAuthor")]
     public IActionResult CreateAuthor([FromBody] CreateAuthorRequest request)
     {
         try
@@ -70,7 +70,7 @@ public class AuthorController : ControllerBase
         }
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("UpdateAuthor/{id:guid}")]
     public IActionResult UpdateAuthor([FromRoute] Guid id, [FromBody] UpdateAuthorRequest request)
     {
         try
@@ -85,7 +85,7 @@ public class AuthorController : ControllerBase
         }
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("DeleteAuthor/{id:guid}")]
     public IActionResult DeleteAuthor([FromRoute] Guid id)
     {
         try

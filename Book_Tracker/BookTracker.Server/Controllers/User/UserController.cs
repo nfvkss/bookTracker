@@ -27,21 +27,21 @@ public class UserController : ControllerBase
         _logger = logger;
     }
 
-    [HttpGet]
+    [HttpGet("GetAllUsers")]
     public IActionResult GetAllUsers()
     {
         var users = _userProvider.GetUsers();
         return Ok(new UsersListResponse { Users = users.ToList() });
     }
 
-    [HttpGet("filter")]
+    [HttpGet("GetFilteredUsers")]
     public IActionResult GetFilteredUsers([FromQuery] UsersFilter filter)
     {
         var users = _userProvider.GetUsers(_mapper.Map<UserModelFilter>(filter));
         return Ok(new UsersListResponse { Users = users.ToList() });
     }
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("GetUserInfo/{id:guid}")]
     public IActionResult GetUserInfo([FromRoute] Guid id)
     {
         try
@@ -55,7 +55,7 @@ public class UserController : ControllerBase
         }
     }
 
-    [HttpPost]
+    [HttpPost("CreateUser")]
     public IActionResult CreateUser([FromBody] CreateUserRequest request)
     {
         try
@@ -70,7 +70,7 @@ public class UserController : ControllerBase
         }
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("UpdateUser/{id:guid}")]
     public IActionResult UpdateUser([FromRoute] Guid id, [FromBody] UpdateUserRequest request)
     {
         try
@@ -85,7 +85,7 @@ public class UserController : ControllerBase
         }
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("DeleteUser/{id:guid}")]
     public IActionResult DeleteUser([FromRoute] Guid id)
     {
         try
