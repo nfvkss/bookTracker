@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Book_Tracker.Server.Controllers.Book;
 
 [ApiController]
-[Route("[controller]")]
+[Route("[controller]")] 
 public class BookController : ControllerBase
 {
     private readonly IBookProvider _bookProvider;
@@ -34,7 +34,7 @@ public class BookController : ControllerBase
         return Ok(new BooksListResponse { Books = books.ToList() });
     }
 
-    [HttpGet("filter")]
+    [HttpGet("filter")] // писать назв метода
     public IActionResult GetFilteredBooks([FromQuery] BooksFilter filter)
     {
         var books = _bookProvider.GetBooks(_mapper.Map<BookModelFilter>(filter));

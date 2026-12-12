@@ -19,7 +19,7 @@ public class UserManager : IUserManager
     public UserModel CreateUser(CreateUserModel model)
     {
         EnsureUnique(model.Email, model.PhoneNumber, null);
-
+        
         var entity = _mapper.Map<User>(model);
 
         _context.Users.Add(entity);
