@@ -3,7 +3,7 @@ using Book_Tracker.BL.Entities.Books;
 using Book_Tracker.BL.Entities.Books.Entities;
 using Book_Tracker.Server.Controllers.Book.Models;
 using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.AspNetCore.Authorization;
 namespace Book_Tracker.Server.Controllers.Book;
 
 [ApiController]
@@ -27,6 +27,7 @@ public class BookController : ControllerBase
         _logger = logger;
     }
 
+    [AllowAnonymous]
     [HttpGet("GetAllBooks")]
     public IActionResult GetAllBooks()
     {
@@ -34,6 +35,7 @@ public class BookController : ControllerBase
         return Ok(new BooksListResponse { Books = books.ToList() });
     }
 
+    [AllowAnonymous]
     [HttpGet("GetFilteredBooks")]
     public IActionResult GetFilteredBooks([FromQuery] BooksFilter filter)
     {
@@ -41,6 +43,7 @@ public class BookController : ControllerBase
         return Ok(new BooksListResponse { Books = books.ToList() });
     }
 
+    [AllowAnonymous]
     [HttpGet("GetBookInfo/{id:guid}")]
     public IActionResult GetBookInfo([FromRoute] Guid id)
     {
@@ -55,6 +58,7 @@ public class BookController : ControllerBase
         }
     }
 
+    [Authorize]
     [HttpPost("CreateBook")]
     public IActionResult CreateBook([FromBody] CreateBookRequest request)
     {
@@ -70,6 +74,7 @@ public class BookController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin,Manager")]
     [HttpPut("UpdateBook/{id:guid}")]
     public IActionResult UpdateBook([FromRoute] Guid id, [FromBody] UpdateBookRequest request)
     {
@@ -85,6 +90,7 @@ public class BookController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin,Manager")]
     [HttpDelete("DeleteBook/{id:guid}")]
     public IActionResult DeleteBook([FromRoute] Guid id)
     {

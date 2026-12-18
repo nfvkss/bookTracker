@@ -3,6 +3,7 @@ using Book_Tracker.BL.Entities.Users;
 using Book_Tracker.BL.Entities.Users.Entities;
 using Book_Tracker.Server.Controllers.User.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Book_Tracker.Server.Controllers.User;
 
@@ -27,6 +28,7 @@ public class UserController : ControllerBase
         _logger = logger;
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpGet("GetAllUsers")]
     public IActionResult GetAllUsers()
     {
@@ -34,6 +36,7 @@ public class UserController : ControllerBase
         return Ok(new UsersListResponse { Users = users.ToList() });
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpGet("GetFilteredUsers")]
     public IActionResult GetFilteredUsers([FromQuery] UsersFilter filter)
     {
@@ -41,6 +44,7 @@ public class UserController : ControllerBase
         return Ok(new UsersListResponse { Users = users.ToList() });
     }
 
+    [Authorize]
     [HttpGet("GetUserInfo/{id:guid}")]
     public IActionResult GetUserInfo([FromRoute] Guid id)
     {
@@ -55,6 +59,7 @@ public class UserController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost("CreateUser")]
     public IActionResult CreateUser([FromBody] CreateUserRequest request)
     {
@@ -70,6 +75,7 @@ public class UserController : ControllerBase
         }
     }
 
+    [Authorize]
     [HttpPut("UpdateUser/{id:guid}")]
     public IActionResult UpdateUser([FromRoute] Guid id, [FromBody] UpdateUserRequest request)
     {
@@ -85,6 +91,7 @@ public class UserController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("DeleteUser/{id:guid}")]
     public IActionResult DeleteUser([FromRoute] Guid id)
     {

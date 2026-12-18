@@ -4,7 +4,6 @@ using Book_Tracker.Server.Configuration;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-
 var services = builder.Services;
 
 services.AddDbContextFactory<AppDbContext>(options =>
@@ -13,6 +12,7 @@ services.AddDbContextFactory<AppDbContext>(options =>
 services.ConfigureSwaggerServices();
 services.ConfigureMapperServices();
 services.ConfigureServices();
+services.ConfigureAuthorizationServices(builder.Configuration);
 
 services.AddControllers()
     .AddJsonOptions(options =>
@@ -21,8 +21,8 @@ services.AddControllers()
 var app = builder.Build();
 
 app.ConfigureSwaggerApplication();
-
 app.UseHttpsRedirection();
+app.ConfigureAuthorizationApplication();
 
 app.MapControllers();
 

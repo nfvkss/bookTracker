@@ -4,6 +4,7 @@ using Book_Tracker.BL.Entities.Authors.Entities;
 using Book_Tracker.Server.Controllers.Author.Models;
 using Microsoft.AspNetCore.Mvc;
 
+using Microsoft.AspNetCore.Authorization;
 namespace Book_Tracker.Server.Controllers.Author;
 
 [ApiController]
@@ -55,6 +56,7 @@ public class AuthorController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin,Manager")]
     [HttpPost("CreateAuthor")]
     public IActionResult CreateAuthor([FromBody] CreateAuthorRequest request)
     {
@@ -70,6 +72,7 @@ public class AuthorController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin,Manager")]
     [HttpPut("UpdateAuthor/{id:guid}")]
     public IActionResult UpdateAuthor([FromRoute] Guid id, [FromBody] UpdateAuthorRequest request)
     {
@@ -85,6 +88,7 @@ public class AuthorController : ControllerBase
         }
     }
 
+    [Authorize(Roles = "Admin,Manager")]
     [HttpDelete("DeleteAuthor/{id:guid}")]
     public IActionResult DeleteAuthor([FromRoute] Guid id)
     {

@@ -1,9 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Book_Tracker.Data.Models;
-
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 namespace Book_Tracker.Data.Data;
 
-public class AppDbContext : DbContext
+public class AppDbContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<Book> Books => Set<Book>();
