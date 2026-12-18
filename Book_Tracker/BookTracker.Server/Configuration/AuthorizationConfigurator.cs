@@ -66,9 +66,12 @@ public static class AuthorizationConfigurator
             })
             .AddJwtBearer(options =>
             {
+                options.MapInboundClaims = false;
+
                 options.Authority = settings.IdentityServerUrl;
                 options.Audience = "api";
                 options.RequireHttpsMetadata = false;
+
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateAudience = true,

@@ -35,10 +35,10 @@ public class AuthProvider : IAuthProvider
     {
         if (await _userManager.FindByEmailAsync(model.Email) is not null)
             throw new InvalidOperationException("User with this email already exists");
-    
+        
         var user = new User
         {
-            UserName = model.Email,
+            UserName = model.UserName,
             Email = model.Email,
             PhoneNumber = model.PhoneNumber,
             Role = Roles.User,
