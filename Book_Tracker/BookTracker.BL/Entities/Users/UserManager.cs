@@ -45,7 +45,11 @@ public class UserManager : IUserManager
         EnsureUnique(db, model.Email, model.PhoneNumber, id);
 
         entity.UserName = model.UserName;
+        entity.NormalizedUserName = model.UserName.ToUpperInvariant();
+
         entity.Email = model.Email;
+        entity.NormalizedEmail = model.Email.ToUpperInvariant();
+        
         entity.PhoneNumber = model.PhoneNumber;
         entity.Role = model.Role;
 
